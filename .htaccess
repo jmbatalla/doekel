@@ -1,0 +1,143 @@
+##php_flag opcache.enable Off
+
+
+Options -Indexes
+Options +FollowSymLinks
+Options -MultiViews
+
+DirectoryIndex index.php
+
+ErrorDocument 404 /index.php
+
+
+<IfModule mod_rewrite.c>
+# Activar RewriteEngine
+RewriteEngine on
+
+# IDIOMAS
+RewriteRule ^es/(.*)$ /$1 [L]
+RewriteRule ^en/(.*)$ /$1 [L]
+RewriteRule ^de/(.*)$ /$1 [L]
+RewriteRule ^fr/(.*)$ /$1 [L]
+RewriteRule ^pt/(.*)$ /$1 [L]
+RewriteRule ^cat/(.*)$ /$1 [L]
+RewriteRule ^it/(.*)$ /$1 [L]
+RewriteRule ^se/(.*)$ /$1 [L]
+RewriteRule ^ko/(.*)$ /$1 [L]
+RewriteRule ^ch/(.*)$ /$1 [L]
+RewriteRule ^nu/(.*)$ /$1 [L]
+RewriteRule ^ru/(.*)$ /$1 [L]
+RewriteRule ^ni/(.*)$ /$1 [L]
+
+RewriteRule ^mailing/(.*)$ cmsAdmin/lib/menus/mailing/templates_mailing/$1 [L]
+
+RewriteRule ^blur/([a-zA-Z0-9-_./]*)(.*)$ blur.php?imagen=$1 [L]
+
+RewriteRule ^apartados/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ apartados.php?num=$2 [L]
+RewriteRule ^section/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ apartados.php?num=$2 [L]
+RewriteRule ^abschnitt/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ apartados.php?num=$2 [L]
+RewriteRule ^sektion/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ apartados.php?num=$2 [L]
+
+RewriteRule ^contenidos/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ contenidos.php?familia=$2 [L]
+RewriteRule ^contenidos/([a-zA-Z0-9-_]*)/([a-zA-Z0-9-_]*)/([0-9]+)/([0-9]+)\.html(.*)$ contenidos.php?familia=$3&num=$4 [L]
+RewriteRule ^contents/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ contenidos.php?familia=$2 [L]
+RewriteRule ^contents/([a-zA-Z0-9-_]*)/([a-zA-Z0-9-_]*)/([0-9]+)/([0-9]+)\.html(.*)$ contenidos.php?familia=$3&num=$4 [L]
+RewriteRule ^inhalt/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ contenidos.php?familia=$2 [L]
+RewriteRule ^inhalt/([a-zA-Z0-9-_]*)/([a-zA-Z0-9-_]*)/([0-9]+)/([0-9]+)\.html(.*)$ contenidos.php?familia=$3&num=$4 [L]
+RewriteRule ^innehall/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ contenidos.php?familia=$2 [L]
+RewriteRule ^innehall/([a-zA-Z0-9-_]*)/([a-zA-Z0-9-_]*)/([0-9]+)/([0-9]+)\.html(.*)$ contenidos.php?familia=$3&num=$4 [L]
+
+RewriteRule ^blog\.html(.*)$ noticias.php?tabla=noticias [L]
+RewriteRule ^blog/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ noticias.php?tabla=noticias&num=$2 [L]
+RewriteRule ^news\.html(.*)$ noticias.php?tabla=noticias [L]
+RewriteRule ^news/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ noticias.php?tabla=noticias&num=$2 [L]
+RewriteRule ^nachrichten\.html(.*)$ noticias.php?tabla=noticias [L]
+RewriteRule ^nachrichten/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ noticias.php?tabla=noticias&num=$2 [L]
+RewriteRule ^nyheter\.html(.*)$ noticias.php?tabla=noticias [L]
+RewriteRule ^nyheter/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ noticias.php?tabla=noticias&num=$2 [L]
+
+RewriteRule ^otros-contenidos/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ otros_contenidos.php?num=$2 [L]
+RewriteRule ^other/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ otros_contenidos.php?num=$2 [L]
+RewriteRule ^andere/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ otros_contenidos.php?num=$2 [L]
+RewriteRule ^andra/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ otros_contenidos.php?num=$2 [L]
+
+RewriteRule ^precios\.html(.*)$ precios.php [L]
+RewriteRule ^prices\.html(.*)$ precios.php [L]
+RewriteRule ^preise\.html(.*)$ precios.php [L]
+RewriteRule ^priser\.html(.*)$ precios.php [L]
+
+RewriteRule ^reservar\.html(.*)$ reservar.php [L]
+RewriteRule ^reserve\.html(.*)$ reservar.php [L]
+RewriteRule ^buch\.html(.*)$ reservar.php [L]
+RewriteRule ^boken\.html(.*)$ reservar.php [L]
+
+
+RewriteRule ^informacion-de-contacto\.html(.*)$ contacto.php [L]
+RewriteRule ^contact-information\.html(.*)$ contacto.php [L]
+RewriteRule ^kontaktinformationen\.html(.*)$ contacto.php [L]
+
+RewriteRule ^contact\.html(.*)$ contacto.php [L]
+RewriteRule ^kontakt\.html(.*)$ contacto.php [L]
+
+RewriteRule ^proyectos\.html(.*)$ proyectos.php [L]
+
+RewriteRule ^login\.html(.*)$ login.php [L]
+
+
+
+
+RewriteRule ^maquinaria\.html(.*)$ productos.php [L]
+RewriteRule ^maquinaria/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ productos.php?categoria=$2 [L]
+RewriteRule ^maquinaria/tag/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ productos.php?tag=$2 [L]
+RewriteRule ^maquinaria/([a-zA-Z0-9-_]*)/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ productos.php?num=$3 [L]
+
+
+
+
+
+RewriteRule ^moviles/pagina-([0-9]+)\.html(.*)$ productos.php?page=$1 [L]
+RewriteRule ^moviles/([a-zA-Z0-9-_]*)/([0-9]+)/pagina-([0-9]+)\.html(.*)$ productos.php?categoria=$2&page=$3 [L]
+
+RewriteRule ^products\.html(.*)$ productos.php [L]
+RewriteRule ^products/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ productos.php?categoria=$2 [L]
+RewriteRule ^products/([a-zA-Z0-9-_]*)/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ productos.php?num=$3 [L]
+RewriteRule ^products/pagina-([0-9]+)\.html(.*)$ productos.php?page=$1 [L]
+RewriteRule ^products/([a-zA-Z0-9-_]*)/([0-9]+)/pagina-([0-9]+)\.html(.*)$ productos.php?categoria=$2&page=$3 [L]
+
+RewriteRule ^produzieren\.html(.*)$ productos.php [L]
+RewriteRule ^produzieren/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ productos.php?categoria=$2 [L]
+RewriteRule ^produzieren/([a-zA-Z0-9-_]*)/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ productos.php?num=$3 [L]
+RewriteRule ^produzieren/pagina-([0-9]+)\.html(.*)$ productos.php?page=$1 [L]
+RewriteRule ^produzieren/([a-zA-Z0-9-_]*)/([0-9]+)/pagina-([0-9]+)\.html(.*)$ productos.php?categoria=$2&page=$3 [L]
+
+
+
+RewriteRule ^marcas\.html(.*)$ marcas.php [L]
+RewriteRule ^trademark\.html(.*)$ marcas.php [L]
+RewriteRule ^warenzeichen\.html(.*)$ marcas.php [L]
+
+RewriteRule ^instalaciones\.html(.*)$ galeria.php [L]
+RewriteRule ^instalaciones/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ galeria.php?tabla=galerias&num=$2 [L]
+RewriteRule ^installation\.html(.*)$ galeria.php [L]
+RewriteRule ^installation/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ galeria.php?tabla=galerias&num=$2 [L]
+
+
+# RewriteRule ^alphasensgames\.html(.*)$ games.php [L]
+RewriteRule ^brandsillusion\.html(.*)$ marca.php?marca=brandsillusion [L]
+RewriteRule ^supremegrip\.html(.*)$ marca.php?marca=supremegrip [L]
+RewriteRule ^fashiondeal\.html(.*)$ marca.php?marca=fashiondeal [L]
+RewriteRule ^nasa\.html(.*)$ marca.php?marca=nasa [L]
+RewriteRule ^whatsdeal\.html(.*)$ marca.php?marca=whatsdeal [L]
+RewriteRule ^avia\.html(.*)$ marca.php?marca=avia [L]
+RewriteRule ^trendpool\.html(.*)$ marca.php?marca=trendpool [L]
+RewriteRule ^the52dropproject\.html(.*)$ marca.php?marca=the52dropproject [L]
+RewriteRule ^other-brands\.html(.*)$ marca.php?marca=other_brands [L]
+RewriteRule ^weitere-marken\.html(.*)$ marca.php?marca=other_brands [L]
+RewriteRule ^otras-marcas\.html(.*)$ marca.php?marca=other_brands [L]
+
+RewriteRule ^bernd-doekel\.html(.*)$ apartados.php?num=208 [L]
+
+#RewriteRule ^fashiondeal/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ galeria.php?num=$2 [L]
+#RewriteRule ^brandsillusion/([a-zA-Z0-9-_]*)/([0-9]+)\.html(.*)$ galeria_brand.php?num=$2 [L]
+
+</IfModule>
